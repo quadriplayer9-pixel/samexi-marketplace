@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMEXI | Wear Your Identity</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#111;--cream:#f6f2eb;--gold:#c5a46b;--muted:#777}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--black)}
+header{background:#111;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;letter-spacing:4px;font-weight:900}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{min-height:400px;background:linear-gradient(120deg,#171717,#45403a);color:white;padding:65px 7%;display:flex;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,75px);line-height:1.05;max-width:650px}
+.hero h1 span{color:var(--gold)}
+.hero p{margin-top:20px;color:#ddd;max-width:450px;line-height:1.6}
+.btn{display:inline-block;padding:14px 23px;background:var(--gold);color:#111;text-decoration:none;font-weight:bold;border:none;cursor:pointer;margin-top:25px}
+.section{padding:45px 5%}
+.section-title{font-size:26px;margin-bottom:22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:#e6ded1;padding:30px 12px;text-align:center;font-weight:bold;letter-spacing:1px}
+.searchbar{width:100%;padding:14px;border:1px solid #ccc;background:white;margin-bottom:20px;font-size:16px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:white}
+.product-image{height:230px;background:#e5e0d8;display:flex;align-items:center;justify-content:center;font-size:60px}
+.product-info{padding:15px}
+.product-info h3{font-size:16px}
+.product-info p{margin-top:8px;color:#666;font-size:13px}
+.price{font-weight:bold;margin-top:10px}
+.product button{width:100%;padding:12px;background:#111;color:white;border:none;cursor:pointer;margin-top:12px}
+.vendor{background:#111;color:white;padding:45px 6%;text-align:center}
+.vendor p{color:#ddd;margin-top:12px}
+footer{padding:25px;text-align:center;background:#e8e1d5;font-size:13px}
+#cartCount{color:var(--gold)}
+@media(max-width:700px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .product-image{height:170px}
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{min-height:350px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SAMEXI<span>.</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#vendors">SELL ON SAMEXI</a>
+    <a href="#cart">CART <span id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>YOUR STYLE.<br><span>YOUR IDENTITY.</span></h1>
+    <p>Discover fashion, footwear and accessories from brands and sellers all in one place.</p>
+    <a href="#shop" class="btn">EXPLORE THE COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <h2 class="section-title">EXPLORE CATEGORIES</h2>
+  <div class="categories">
+    <div class="category">CLOTHING</div>
+    <div class="category">SNEAKERS</div>
+    <div class="category">ACCESSORIES</div>
+    <div class="category">HOODIES</div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <h2 class="section-title">DISCOVER SAMEXI</h2>
+  <input class="searchbar" id="search" placeholder="Search fashion, shoes, accessories..." oninput="filterProducts()">
+  <div class="products" id="products">
+    <div class="product" data-name="classic hoodie">
+      <div class="product-image">🧥</div>
+      <div class="product-info">
+        <h3>Classic Hoodie</h3>
+        <p>Everyday streetwear</p>
+        <div class="price">₦25,000</div>
+        <button onclick="addCart()">ADD TO CART</button>
+      </div>
+    </div>
+    <div class="product" data-name="urban sneakers">
+      <div class="product-image">👟</div>
+      <div class="product-info">
+        <h3>Urban Sneakers</h3>
+        <p>Street style footwear</p>
+        <div class="price">₦38,000</div>
+        <button onclick="addCart()">ADD TO CART</button>
+      </div>
+    </div>
+    <div class="product" data-name="fashion bag">
+      <div class="product-image">👜</div>
+      <div class="product-info">
+        <h3>Fashion Bag</h3>
+        <p>Carry your essentials</p>
+        <div class="price">₦18,500</div>
+        <button onclick="addCart()">ADD TO CART</button>
+      </div>
+    </div>
+    <div class="product" data-name="wrist accessory">
+      <div class="product-image">⌚</div>
+      <div class="product-info">
+        <h3>Wrist Accessory</h3>
+        <p>Minimal everyday style</p>
+        <div class="price">₦12,000</div>
+        <button onclick="addCart()">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vendor" id="vendors">
+  <h2>SELL ON SAMEXI</h2>
+  <p>Have products to sell? Grow your store with SAMEXI.</p>
+  <a href="#vendor-info" class="btn">BECOME A VENDOR</a>
+  <p id="vendor-info">Vendor registration and approval will be connected in the next build stage.</p>
+</section>
+
+<section class="section" id="cart">
+  <h2 class="section-title">YOUR CART</h2>
+  <p id="cartText">Your cart is empty.</p>
+</section>
+
+<footer>
+  SAMEXI © 2026 — Wear Your Identity.
+</footer>
+
+<script>
+let cart=0;
+function addCart(){
+  cart++;
+  document.getElementById('cartCount').textContent=cart;
+  document.getElementById('cartText').textContent=
+    cart+' item(s) added. Checkout will be enabled in a later step.';
+}
+function filterProducts(){
+  const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=p.dataset.name.includes(q)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
